@@ -1,207 +1,189 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Conversor Placas — Mercosul ↔ Antiga</title>
-  <style>
-    :root{
-      --bg:#f4f7fb; --card:#ffffff; --accent:#0b67c2;
-      --muted:#64748b; --success:#16a34a;
-      --glass: rgba(255,255,255,0.6);
-      font-family: Inter, Roboto, "Segoe UI", Arial, sans-serif;
-    }
-    body{
-      margin:0; min-height:100vh;
-      display:flex; align-items:center; justify-content:center;
-      background:linear-gradient(180deg,#eef6ff 0%,var(--bg) 100%);
-    }
-    .wrap{
-      width:100%; max-width:980px; margin:28px;
-      display:grid; grid-template-columns: 1fr 360px; gap:20px;
-    }
-    .card{
-      background:var(--card); border-radius:12px; padding:20px;
-      box-shadow:0 8px 30px rgba(15,23,42,0.08); border:1px solid rgba(11,103,194,0.05);
-    }
-    h1{ margin:0 0 8px; font-size:20px; color:#07203a; }
-    p.lead{ margin:0 0 16px; color:var(--muted); font-size:14px;}
-    .form-row{ display:flex; gap:12px; margin-bottom:12px; flex-wrap:wrap;}
-    input[type="text"]{
-      flex:1; min-width:120px; padding:10px 12px; border-radius:8px;
-      border:1px solid #e6eef8; background:var(--glass);
-      font-size:16px; color:#062033;
-      box-sizing:border-box;
-    }
-    label{ font-size:12px; color:var(--muted); display:block; margin-bottom:6px;}
-    .btn{
-      background:var(--accent); color:white; border:none; padding:10px 14px;
-      border-radius:10px; cursor:pointer; font-weight:600;
-      box-shadow: 0 6px 18px rgba(11,103,194,0.15);
-    }
-    .muted{ color:var(--muted); font-size:13px;}
-    .result{
-      margin-top:14px; padding:12px; border-radius:10px; background:#f8fafc;
-      border:1px dashed rgba(6,32,51,0.06);
-    }
-    .plate{
-      display:inline-block; font-family:monospace; letter-spacing:6px;
-      font-size:26px; padding:8px 12px; border-radius:8px; background:#fff;
-      border:1px solid rgba(6,32,51,0.06);
-    }
-    .aside-img{ display:flex; flex-direction:column; gap:12px; align-items:center; }
-    .aside-img img{ width:100%; max-width:320px; border-radius:8px; border:1px solid rgba(6,32,51,0.06); }
-    footer.small{ font-size:12px; color:var(--muted); margin-top:10px;}
-    @media (max-width:900px){ .wrap{ grid-template-columns: 1fr; } .aside-img{ order:-1 } }
-  </style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Conversor Placas — Mercosul ↔ Antiga</title>
+<style>
+:root{
+  --bg:#f4f7fb; --card:#ffffff; --accent:#0b67c2;
+  --muted:#64748b;
+  font-family: Inter, Roboto, "Segoe UI", Arial, sans-serif;
+}
+body{
+  margin:0; min-height:100vh;
+  display:flex; align-items:center; justify-content:center;
+  background:linear-gradient(180deg,#eef6ff 0%,var(--bg) 100%);
+}
+.wrap{
+  width:100%; max-width:600px; margin:28px;
+}
+.card{
+  background:var(--card); border-radius:12px; padding:20px 30px;
+  box-shadow:0 10px 30px rgba(15,23,42,0.1); border:1px solid rgba(11,103,194,0.05);
+  display:flex; flex-direction:column; align-items:center;
+}
+h1{
+  margin:0 0 12px; font-size:22px; color:#07203a; text-align:center;
+}
+p.lead{
+  margin:0 0 20px; color:var(--muted); font-size:14px; text-align:center;
+}
+.form-row{
+  display:flex; gap:12px; margin:24px 0 12px; justify-content:center; flex-wrap:wrap;
+}
+input[type="text"]{
+  flex:1; min-width:180px; padding:12px 14px; border-radius:12px;
+  border:1px solid #e6eef8; background:#f8fafc;
+  font-size:16px; color:#062033; box-sizing:border-box;
+  box-shadow: inset 0 2px 6px rgba(0,0,0,0.05);
+  transition: border 0.2s;
+}
+input[type="text"]:focus{ border-color:var(--accent); outline:none; }
+label{ font-size:12px; color:var(--muted); display:block; margin-bottom:6px; text-align:center;}
+.btn{
+  background:var(--accent); color:white; border:none; padding:12px 18px;
+  border-radius:14px; cursor:pointer; font-weight:600; font-size:15px;
+  box-shadow: 0 6px 18px rgba(11,103,194,0.2);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.btn:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(11,103,194,0.25);
+}
+.muted{ color:var(--muted); font-size:13px; text-align:center;}
+.result{
+  margin-top:14px; padding:12px; border-radius:12px; background:#f8fafc;
+  border:1px dashed rgba(6,32,51,0.06);
+  display:flex; flex-direction:column; align-items:center;
+  min-height:140px;
+  width:100%;
+}
+/* Placa mockup */
+.plate-box {
+  width:320px; height:100px; border-radius:12px;
+  display:flex; align-items:center; justify-content:center;
+  font-family: monospace; font-weight:700; font-size:44px; letter-spacing:8px;
+  color:#000; margin-top:12px; position: relative; box-sizing:border-box;
+  background-size: cover; background-position: center;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+  padding-top:10px;
+  display:none; /* Inicialmente escondida */
+}
+.plate-mercosul { background-image: url('https://grupo-cbm.com/img/conteudo/images/Foto%20placa%20lisa.png'); }
+.plate-old { background-image: url('https://archive.org/download/mg-minas-gerais/MG%20-%20MINAS%20GERAIS.png'); }
+.plate-header{
+  position:absolute; top:0; left:0; right:0; height:24px;
+  display:flex; justify-content:center; align-items:center;
+  font-size:12px; font-weight:bold; color:#fff;
+}
+.plate-mercosul .plate-header{ display:flex; }
+.plate-old .plate-header{ display:none; }
+footer.small{ font-size:12px; color:var(--muted); margin-top:14px; text-align:center;}
+footer.small a{ color:var(--accent); text-decoration:underline;}
+</style>
 </head>
 <body>
-  <main class="wrap">
-    <section class="card">
-      <h1>Conversor de Placas — Mercosul ↔ Antiga</h1>
-      <p class="lead">Insira uma placa no formato antigo <code>LLLNNNN</code> ou no padrão Mercosul <code>LLLNLNN</code>. A lógica de conversão segue 0→A … 9→J.</p>
+<main class="wrap">
+<section class="card">
+<h1>🚗 Conversor de Placas — Mercosul ↔ Antiga</h1>
+<p class="lead">Insira uma placa no formato antigo <code>LLLNNNN</code> ou no padrão Mercosul <code>LLLNLNN</code>. A lógica de conversão segue 0→A … 9→J.</p>
 
-      <div>
-        <label for="inputPlate">Placa (sem traços/spaces)</label>
-        <input id="inputPlate" type="text" placeholder="Ex: ABC1234 ou ABC1D34" maxlength="7" />
-      </div>
+<div style="width:100%; text-align:center;">
+  <label for="inputPlate">Placa (sem traços/spaces)</label>
+  <input id="inputPlate" type="text" placeholder="Ex: ABC1234 ou ABC1D34" maxlength="7" />
+</div>
 
-      <div class="form-row" style="margin-top:12px;">
-        <button class="btn" id="toMerc">Converter → Mercosul</button>
-        <button class="btn" id="toOld" style="background:#334155">Converter → Antiga</button>
-        <button id="clear" style="background:#e6eef8;color:var(--accent);border:none;padding:10px 12px;border-radius:8px;cursor:pointer">Limpar</button>
-      </div>
+<div class="form-row">
+  <button class="btn" id="convertBtn">Converter</button>
+</div>
 
-      <div class="result" id="resultBox" aria-live="polite">
-        <div class="muted">Resultado:</div>
-        <div style="margin-top:8px;">
-          <span class="plate" id="outPlate">—</span>
-        </div>
-        <div class="small muted" id="explain" style="margin-top:10px"></div>
-      </div>
+<div class="result" id="resultBox" aria-live="polite">
+  <div class="muted">Resultado:</div>
+  <div class="plate-box plate-old" id="outPlate">
+    <div class="plate-header" id="plateHeader">PLACA</div>
+    —
+  </div>
+  <div class="small muted" id="explain" style="margin-top:10px"></div>
+</div>
 
-      <div style="margin-top:14px" class="muted">
-        Regras suportadas:
-        <ul style="margin:6px 0 0 18px">
-          <li>Antiga: <code>ABC1234</code> → Mercosul: <code>ABC1D34</code></li>
-          <li>Mercosul: <code>ABC1D34</code> → Antiga: <code>ABC1234</code></li>
-        </ul>
-      </div>
+<footer class="small">
+RESOLUÇÃO CONTRAN Nº 969, DE 20 DE JUNHO DE 2022<br>
+Dispõe sobre o sistema de Placas de Identificação de Veículos (PIV) registrados no território nacional.<br>
+<a href="https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/resolucao9692022.pdf" target="_blank" rel="noopener">Visualizar Resolução (PDF)</a>
+</footer>
+</section>
+</main>
 
-      <footer class="small">Fontes: especificação do padrão Mercosul/CONTRAN e documentação pública sobre o novo formato. (mapa 0→A … 9→J).</footer>
-    </section>
+<script>
+(function(){
+  const mapDigits = ['A','B','C','D','E','F','G','H','I','J'];
+  const invMap = Object.fromEntries(mapDigits.map((v,i)=>[v,String(i)]));
+  const $in = document.getElementById('inputPlate');
+  const $out = document.getElementById('outPlate');
+  const $explain = document.getElementById('explain');
+  const $header = document.getElementById('plateHeader');
+  const $btn = document.getElementById('convertBtn');
 
-    <aside class="card aside-img">
-      <div style="text-align:center">
-        <strong>Exemplo de placa (Mercosul)</strong>
-      </div>
-      <!-- Imagem pública do Wikimedia Commons (ilustrativa). -->
-      <a href="https://commons.wikimedia.org/wiki/File:Placas_Mercosul_2022.jpg" target="_blank" rel="noopener">
-        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Placas_Mercosul_2022.jpg" alt="Placas Mercosul — Wikimedia Commons" />
-      </a>
-      <div class="muted">Clique na imagem para ver a página fonte no Wikimedia Commons.</div>
-    </aside>
-  </main>
+  function sanitize(s){ return String(s||'').toUpperCase().replace(/[^A-Z0-9]/g,''); }
+  function isOldFormat(s){ return /^[A-Z]{3}[0-9]{4}$/.test(s); }
+  function isMercFormat(s){ return /^[A-Z]{3}[0-9][A-Z][0-9]{2}$/.test(s); }
 
-  <script>
-    (function(){
-      const mapDigits = ['A','B','C','D','E','F','G','H','I','J'];
-      const invMap = Object.fromEntries(mapDigits.map((v,i)=>[v,String(i)]));
+  function convertOldToMerc(old){
+    old = sanitize(old);
+    if(!isOldFormat(old)) throw new Error('Formato antigo inválido. Use LLLNNNN (ex: ABC1234).');
+    const letters = old.slice(0,3), n1 = old.charAt(3), n2 = old.charAt(4),
+          n3 = old.charAt(5), n4 = old.charAt(6), mapped = mapDigits[Number(n2)];
+    return { plate: `${letters}${n1}${mapped}${n3}${n4}`, explain: `Antiga ${old} → Mercosul: substitui o 2º dígito "${n2}" por "${mapped}".` };
+  }
 
-      const $in = document.getElementById('inputPlate');
-      const $out = document.getElementById('outPlate');
-      const $explain = document.getElementById('explain');
-      const btnMerc = document.getElementById('toMerc');
-      const btnOld = document.getElementById('toOld');
-      const btnClear = document.getElementById('clear');
+  function convertMercToOld(merc){
+    merc = sanitize(merc);
+    if(!isMercFormat(merc)) throw new Error('Formato Mercosul inválido. Use LLLNLNN (ex: ABC1D34).');
+    const letters = merc.slice(0,3), d1 = merc.charAt(3), letter = merc.charAt(4),
+          d3 = merc.charAt(5), d4 = merc.charAt(6);
+    const mappedDigit = invMap[letter] ?? null;
+    if(mappedDigit === null) throw new Error('A letra na posição 5 deve corresponder a A..J (0..9).');
+    return { plate: `${letters}${d1}${mappedDigit}${d3}${d4}`, explain: `Mercosul ${merc} → Antiga: letra "${letter}" → dígito "${mappedDigit}".` };
+  }
 
-      function sanitize(s){
-        return String(s||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
-      }
+  function showResult(text, explain, type){
+    $out.textContent = text;
+    $explain.textContent = explain || '';
+    $out.classList.remove('plate-mercosul','plate-old');
+    if(!text || text==='—'){
+      $out.style.display='none';
+    } else {
+      $out.style.display='flex';
+      $header.textContent = type==='mercosul' ? 'MERCOSUL' : 'PLACA';
+      if(type==='mercosul') $out.classList.add('plate-mercosul');
+      else $out.classList.add('plate-old');
+    }
+  }
 
-      function isOldFormat(s){
-        return /^[A-Z]{3}[0-9]{4}$/.test(s);
-      }
-      function isMercFormat(s){
-        // LLL N L NN  => 3 letters, 1 digit, 1 letter, 2 digits  => total 7
-        return /^[A-Z]{3}[0-9][A-Z][0-9]{2}$/.test(s);
-      }
+  function doConvert(){
+    const val = sanitize($in.value);
+    if(!val){
+      showResult('','', 'old');
+      return;
+    }
+    if(isOldFormat(val)){
+      try { showResult(convertOldToMerc(val).plate, convertOldToMerc(val).explain, 'mercosul'); }
+      catch(e){ showResult('—', e.message,'old'); }
+    } else if(isMercFormat(val)){
+      try { showResult(convertMercToOld(val).plate, convertMercToOld(val).explain, 'old'); }
+      catch(e){ showResult('—', e.message,'old'); }
+    } else {
+      showResult('—','Formato não reconhecido. Use LLLNNNN ou LLLNLNN.','old');
+    }
+  }
 
-      function convertOldToMerc(old){
-        old = sanitize(old);
-        if(!isOldFormat(old)) throw new Error('Formato antigo inválido. Use LLLNNNN (ex: ABC1234).');
-        const letters = old.slice(0,3);
-        const n1 = old.charAt(3);
-        const n2 = old.charAt(4);
-        const n3 = old.charAt(5);
-        const n4 = old.charAt(6);
-        const mapped = mapDigits[Number(n2)]; // substitui o segundo dígito dos 4 por letra
-        return {
-          plate: `${letters}${n1}${mapped}${n3}${n4}`,
-          explain: `Antiga ${old} → Mercosul: substitui o 2º dígito "${n2}" por "${mapped}".`
-        };
-      }
+  $btn.addEventListener('click', doConvert);
+  $in.addEventListener('keydown', (ev)=>{ if(ev.key==='Enter') doConvert(); });
 
-      function convertMercToOld(merc){
-        merc = sanitize(merc);
-        if(!isMercFormat(merc)) throw new Error('Formato Mercosul inválido. Use LLLNLNN (ex: ABC1D34).');
-        const letters = merc.slice(0,3);
-        const d1 = merc.charAt(3);
-        const letter = merc.charAt(4);
-        const d3 = merc.charAt(5);
-        const d4 = merc.charAt(6);
-        const mappedDigit = (invMap[letter] !== undefined) ? invMap[letter] : null;
-        if(mappedDigit === null) throw new Error('A letra na posição 5 deve corresponder a A..J (0..9).');
-        return {
-          plate: `${letters}${d1}${mappedDigit}${d3}${d4}`,
-          explain: `Mercosul ${merc} → Antiga: letra "${letter}" → dígito "${mappedDigit}".`
-        };
-      }
-
-      function showResult(text, explain){
-        $out.textContent = text;
-        $explain.textContent = explain || '';
-      }
-
-      btnMerc.addEventListener('click', ()=>{
-        try{
-          const val = sanitize($in.value);
-          const res = convertOldToMerc(val);
-          showResult(res.plate, res.explain);
-        }catch(e){
-          showResult('—', e.message);
-        }
-      });
-
-      btnOld.addEventListener('click', ()=>{
-        try{
-          const val = sanitize($in.value);
-          const res = convertMercToOld(val);
-          showResult(res.plate, res.explain);
-        }catch(e){
-          showResult('—', e.message);
-        }
-      });
-
-      btnClear.addEventListener('click', ()=>{
-        $in.value='';
-        showResult('—','');
-      });
-
-      // Enter key triggers best-guess: if input matches old -> convert to Merc, else if matches Merc -> convert to old
-      $in.addEventListener('keydown', (ev)=>{
-        if(ev.key === 'Enter'){
-          const v = sanitize($in.value);
-          if(isOldFormat(v)){ btnMerc.click(); }
-          else if(isMercFormat(v)){ btnOld.click(); }
-          else { showResult('—','Formato não reconhecido. Use LLLNNNN ou LLLNLNN.'); }
-        }
-      });
-
-      // example placeholder
-      $in.value = '';
-      showResult('—','Insira uma placa e pressione um botão (ou Enter).');
-    })();
-  </script>
+  $in.value='';
+  showResult('','', 'old');
+})();
+</script>
 </body>
 </html>
